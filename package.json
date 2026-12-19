@@ -1,0 +1,159 @@
+{
+  "name": "gemini-tabs",
+  "displayName": "Gemini タブと会話一覧",
+  "description": "Google Antigravity CLI で Gemini の会話を独立したタブに開きます。",
+  "publisher": "obake",
+  "version": "1.10.0",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onWebviewPanel:obake.geminiChat"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "obake.gemini.new",
+        "title": "新しい会話をタブで開く",
+        "category": "Gemini",
+        "icon": "media/spark.svg"
+      },
+      {
+        "command": "obake.gemini.add",
+        "title": "新しい会話をタブで開く",
+        "category": "Gemini",
+        "icon": "$(plus)"
+      },
+      {
+        "command": "obake.gemini.history",
+        "title": "会話一覧を表示",
+        "category": "Gemini",
+        "icon": "$(history)"
+      },
+      {
+        "command": "obake.gemini.refresh",
+        "title": "会話一覧を更新",
+        "category": "Gemini",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "obake.gemini.legacy",
+        "title": "旧 Gemini Code Assist の会話を選択",
+        "category": "Gemini",
+        "icon": "$(archive)"
+      },
+      {
+        "command": "obake.gemini.account",
+        "title": "Google アカウントを確認・変更",
+        "category": "Gemini",
+        "icon": "$(account)"
+      },
+      {
+        "command": "obake.gemini.settings",
+        "title": "Gemini 設定",
+        "category": "Gemini",
+        "icon": "$(gear)"
+      },
+      {
+        "command": "obake.gemini.auditQueue",
+        "title": "未着の追加入力を確認",
+        "category": "Gemini",
+        "icon": "$(checklist)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "obake.gemini.new",
+        "key": "ctrl+shift+a",
+        "when": "!isMac && !terminalFocus && !inQuickOpen"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "geminiTabs",
+          "title": "Gemini チャット",
+          "icon": "media/mono.svg"
+        }
+      ]
+    },
+    "views": {
+      "geminiTabs": [
+        {
+          "id": "obake.gemini.accountSettings",
+          "name": "Gemini のアカウント設定",
+          "type": "webview",
+          "initialSize": 1
+        },
+        {
+          "id": "obake.gemini.sessions",
+          "name": "会話一覧",
+          "type": "tree",
+          "initialSize": 3
+        }
+      ]
+    },
+    "menus": {
+      "editor/title": [
+        {
+          "command": "obake.gemini.new",
+          "group": "navigation@2"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "obake.gemini.add",
+          "when": "view == obake.gemini.sessions",
+          "group": "navigation@0"
+        },
+        {
+          "command": "obake.gemini.refresh",
+          "when": "view == obake.gemini.sessions",
+          "group": "navigation@1"
+        },
+        {
+          "command": "obake.gemini.settings",
+          "when": "view == obake.gemini.sessions",
+          "group": "navigation@2"
+        },
+        {
+          "command": "obake.gemini.auditQueue",
+          "when": "view == obake.gemini.sessions",
+          "group": "navigation@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "obake.gemini.add",
+          "when": "false"
+        },
+        {
+          "command": "obake.gemini.legacy",
+          "when": "false"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "obake.gemini.sessions",
+        "contents": "このフォルダーの会話を表示します。\n[新しい会話](command:obake.gemini.new)"
+      }
+    ]
+  }
+}
